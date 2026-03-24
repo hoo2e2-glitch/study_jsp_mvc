@@ -1,0 +1,49 @@
+<%@page import="com.app.VO.ProductVO"%>
+<%@page import="java.util.List"%>
+<%@page import="org.apache.ibatis.reflection.SystemMetaObject"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>상품목록페이지</title>
+</head>
+<body>
+	<%	
+	List<ProductVO> products = (List<ProductVO>)request.getAttribute("products");
+	System.out.println(products);
+
+	%>
+	
+	<!-- 테이블 화면 출력 -->
+	
+	<table border="1">
+		<tr>
+			<th>상품번호</th>
+			<th>상품명</th>
+			<th>상품가격</th>
+			<th>상품재고</th>
+		</tr>
+	<%
+		for(ProductVO product : products) {
+	%>
+		<tr>
+			<td><%=product.getId() %></td>
+			<td><%=product.getProductName() %></td>
+			<td><%=product.getProductPrice() %>></td>
+			<td><%=product.getProductStock() %></td>
+		</tr>
+	<% 
+		}
+	%>
+		
+	</table>
+	
+
+
+
+
+
+</body>
+</html>
